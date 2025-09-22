@@ -103,17 +103,22 @@ const RomanticPage = () => {
         <TulipGarden />
 
         {/* Romantic message card */}
-        <Card className={`mt-8 p-6 bg-white/30 backdrop-blur-md border border-amber-200/50 max-w-md transition-all duration-2000 delay-1000 ${showMessage ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <Card className={`mt-8 p-6 bg-white/30 backdrop-blur-md border border-amber-200/50 max-w-lg transition-all duration-2000 delay-1000 ${showMessage ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="text-center">
             <Music className="w-8 h-8 text-amber-600 mx-auto mb-4 animate-spin" />
-            <p className="text-amber-800 font-medium mb-2">
-              Una canción especial para ti
+            <p className="text-amber-800 font-medium mb-3">
+              🎵 Una canción especial para ti 🎵
             </p>
-            <p className="text-sm text-amber-600 italic">
+            <p className="text-lg text-amber-700 font-semibold mb-2">
               "Mark Ambor - Belong Together"
             </p>
-            <div className="mt-4 flex justify-center">
-              <Heart className="w-6 h-6 text-red-500 animate-pulse" />
+            <p className="text-sm text-amber-600 italic mb-4">
+              Reproduce esta canción mientras ves los tulipanes bailar 💛
+            </p>
+            <div className="flex justify-center items-center gap-2">
+              <Heart className="w-5 h-5 text-red-500 animate-pulse" />
+              <span className="text-amber-700 font-medium">Hecho con amor</span>
+              <Heart className="w-5 h-5 text-red-500 animate-pulse" />
             </div>
           </div>
         </Card>
