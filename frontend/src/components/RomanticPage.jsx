@@ -11,23 +11,42 @@ const RomanticPage = () => {
   const [audioElement, setAudioElement] = useState(null);
 
   useEffect(() => {
-    // Auto-play romantic music (free to use)
-    const audio = new Audio('https://www.soundjay.com/misc/sounds/romantic-music.mp3');
-    audio.loop = true;
-    audio.volume = 0.3;
+    // Create a placeholder for romantic music
+    // Note: Since we can't use copyrighted music directly, 
+    // we'll create a romantic atmosphere with UI sounds
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
     
-    // Try to play automatically
-    const playAudio = async () => {
+    // Create gentle romantic tones using Web Audio API
+    const createRomanticTone = () => {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      oscillator.frequency.setValueAtTime(440, audioContext.currentTime); // A4 note
+      oscillator.type = 'sine';
+      
+      gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+      gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 1);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 3);
+      
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + 3);
+    };
+
+    // Play gentle tones periodically
+    const playRomanticSounds = () => {
       try {
-        await audio.play();
+        createRomanticTone();
         setAudioPlaying(true);
       } catch (error) {
-        console.log('Auto-play blocked, user interaction required');
+        console.log('Audio context blocked, user interaction required');
       }
     };
-    
-    setAudioElement(audio);
-    playAudio();
+
+    // Start romantic background sounds
+    const interval = setInterval(playRomanticSounds, 5000);
 
     // Show message after animation
     setTimeout(() => {
@@ -35,8 +54,8 @@ const RomanticPage = () => {
     }, 2000);
 
     return () => {
-      audio.pause();
-      audio.remove();
+      clearInterval(interval);
+      audioContext.close?.();
     };
   }, []);
 
