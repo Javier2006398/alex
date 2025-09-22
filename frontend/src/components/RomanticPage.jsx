@@ -11,52 +11,15 @@ const RomanticPage = () => {
   const [audioElement, setAudioElement] = useState(null);
 
   useEffect(() => {
-    // Create a placeholder for romantic music
-    // Note: Since we can't use copyrighted music directly, 
-    // we'll create a romantic atmosphere with UI sounds
-    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    
-    // Create gentle romantic tones using Web Audio API
-    const createRomanticTone = () => {
-      const oscillator = audioContext.createOscillator();
-      const gainNode = audioContext.createGain();
-      
-      oscillator.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-      
-      oscillator.frequency.setValueAtTime(440, audioContext.currentTime); // A4 note
-      oscillator.type = 'sine';
-      
-      gainNode.gain.setValueAtTime(0, audioContext.currentTime);
-      gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 1);
-      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 3);
-      
-      oscillator.start(audioContext.currentTime);
-      oscillator.stop(audioContext.currentTime + 3);
-    };
-
-    // Play gentle tones periodically
-    const playRomanticSounds = () => {
-      try {
-        createRomanticTone();
-        setAudioPlaying(true);
-      } catch (error) {
-        console.log('Audio context blocked, user interaction required');
-      }
-    };
-
-    // Start romantic background sounds
-    const interval = setInterval(playRomanticSounds, 5000);
-
     // Show message after animation
     setTimeout(() => {
       setShowMessage(true);
     }, 2000);
 
-    return () => {
-      clearInterval(interval);
-      audioContext.close?.();
-    };
+    // Auto-play the romantic song after a short delay
+    setTimeout(() => {
+      setAudioPlaying(true);
+    }, 3000);
   }, []);
 
   const toggleMusic = () => {
