@@ -4,6 +4,7 @@ import { Button } from './ui/button';
 import { Card } from './ui/card';
 import TulipGarden from './TulipGarden';
 import FloatingHearts from './FloatingHearts';
+import YouTubePlayer from './YouTubePlayer';
 
 const RomanticPage = () => {
   const [audioPlaying, setAudioPlaying] = useState(false);
