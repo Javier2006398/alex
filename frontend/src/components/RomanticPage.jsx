@@ -60,14 +60,9 @@ const RomanticPage = () => {
   }, []);
 
   const toggleMusic = () => {
-    if (audioElement) {
-      if (audioPlaying) {
-        audioElement.pause();
-      } else {
-        audioElement.play();
-      }
-      setAudioPlaying(!audioPlaying);
-    }
+    setAudioPlaying(!audioPlaying);
+    // This now controls the visual state of the music button
+    // In a real implementation, you would connect actual audio here
   };
 
   return (
