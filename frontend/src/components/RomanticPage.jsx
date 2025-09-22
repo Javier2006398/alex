@@ -26,17 +26,13 @@ const RomanticPage = () => {
     }
   }, [playerReady]);
 
+  const handlePlayerReady = (player) => {
+    setYoutubePlayer(player);
+    setPlayerReady(true);
+  };
+
   const toggleMusic = () => {
     setAudioPlaying(!audioPlaying);
-    // Control YouTube player
-    const iframe = document.getElementById('youtube-player');
-    if (iframe) {
-      if (audioPlaying) {
-        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
-      } else {
-        iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
-      }
-    }
   };
 
   return (
