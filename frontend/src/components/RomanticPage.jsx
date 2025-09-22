@@ -9,7 +9,8 @@ import YouTubePlayer from './YouTubePlayer';
 const RomanticPage = () => {
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [showMessage, setShowMessage] = useState(false);
-  const [audioElement, setAudioElement] = useState(null);
+  const [playerReady, setPlayerReady] = useState(false);
+  const [youtubePlayer, setYoutubePlayer] = useState(null);
 
   useEffect(() => {
     // Show message after animation
