@@ -18,11 +18,13 @@ const RomanticPage = () => {
       setShowMessage(true);
     }, 2000);
 
-    // Auto-play the romantic song after a short delay
-    setTimeout(() => {
-      setAudioPlaying(true);
-    }, 3000);
-  }, []);
+    // Auto-play the romantic song after player is ready
+    if (playerReady) {
+      setTimeout(() => {
+        setAudioPlaying(true);
+      }, 4000);
+    }
+  }, [playerReady]);
 
   const toggleMusic = () => {
     setAudioPlaying(!audioPlaying);
