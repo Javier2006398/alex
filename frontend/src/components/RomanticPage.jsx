@@ -72,9 +72,14 @@ const RomanticPage = () => {
             </p>
             <Heart className="w-6 h-6 text-red-500 animate-bounce" />
           </div>
-          <p className="text-lg text-amber-700 italic">
+          <p className="text-lg text-amber-700 italic mb-2">
             Con amor, Alex 💛
           </p>
+          {playerReady && (
+            <p className="text-sm text-amber-600 animate-pulse">
+              🎵 Tu canción especial está sonando... 🎵
+            </p>
+          )}
         </div>
 
         {/* Tulip garden */}
