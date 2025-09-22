@@ -37,6 +37,19 @@ const RomanticPage = () => {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
+      {/* Hidden YouTube player for background music */}
+      <div className="fixed top-0 left-0 w-0 h-0 overflow-hidden opacity-0 pointer-events-none">
+        <iframe
+          id="youtube-player"
+          width="1"
+          height="1"
+          src={`https://www.youtube.com/embed/cLMJis4SEtY?autoplay=${audioPlaying ? 1 : 0}&start=35&loop=1&playlist=cLMJis4SEtY&controls=0&modestbranding=1&rel=0&showinfo=0&enablejsapi=1`}
+          title="Background Music"
+          frameBorder="0"
+          allow="autoplay; encrypted-media"
+        />
+      </div>
+
       {/* Background music control */}
       <Button
         onClick={toggleMusic}
