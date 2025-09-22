@@ -13,6 +13,9 @@ const RomanticPage = () => {
   const [youtubePlayer, setYoutubePlayer] = useState(null);
 
   useEffect(() => {
+    // Change page title to be romantic
+    document.title = "🌷 Para Elizabeth - Con amor, Alex 🎵";
+    
     // Show message after animation
     setTimeout(() => {
       setShowMessage(true);
