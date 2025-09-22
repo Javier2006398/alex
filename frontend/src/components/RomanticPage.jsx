@@ -24,8 +24,15 @@ const RomanticPage = () => {
 
   const toggleMusic = () => {
     setAudioPlaying(!audioPlaying);
-    // This now controls the visual state of the music button
-    // In a real implementation, you would connect actual audio here
+    // Control YouTube player
+    const iframe = document.getElementById('youtube-player');
+    if (iframe) {
+      if (audioPlaying) {
+        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+      } else {
+        iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+      }
+    }
   };
 
   return (
